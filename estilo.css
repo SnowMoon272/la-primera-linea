@@ -1,0 +1,104 @@
+@font-face{font-family:"Bangers";src:url(letras/bangers.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Comic Neue";src:url(letras/comic_neue.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --tinta:#17121f;
+  --noche:#1c2133;
+  --canario:#f4b731;
+  --papel:#ead9b2;
+  --sangre:#a81f1b;
+  --hueso:#f6ecd2;
+  --titulo:"Bangers",Impact,sans-serif;
+  --texto:"Comic Neue","Comic Sans MS",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--hueso);font:400 1.125rem/1.55 var(--texto);-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:4px solid var(--canario);outline-offset:4px}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.05;letter-spacing:.02em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,1.4rem + 3vw,3.6rem)}
+h3{font-size:1.65rem}
+.ancho{width:min(72rem,100% - 2.5rem);margin-inline:auto}
+
+/* Portada */
+.portada img{width:100%}
+.presenta{padding:1.75rem 0 4.5rem;display:grid;gap:1rem 3rem;align-items:start}
+.presenta .lema{font:400 clamp(1.7rem,1.2rem + 2vw,2.6rem)/1.12 var(--titulo);letter-spacing:.02em;text-wrap:balance}
+.presenta .cuando{max-width:32rem}
+
+/* La seña de la página: el teléfono que se voltea */
+.voltea{padding:0 0 5.5rem;display:grid;gap:2rem 3rem;align-items:center}
+.voltea p{max-width:30rem;margin-top:1rem}
+.telefono{position:relative;background:var(--tinta);border-radius:1.9rem;padding:.7rem 1.1rem;box-shadow:0 0 0 3px #3a3f55;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.telefono::after{content:"";position:absolute;left:.38rem;top:50%;width:.38rem;height:.38rem;margin-top:-.19rem;border-radius:50%;background:#3a3f55}
+.pantalla{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:1.1rem}
+.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s .28s}
+/* La foto ya viene de cabeza, como sale en el teléfono: al voltearlo se endereza. */
+.pantalla .tirador{opacity:0}
+.de-cabeza .telefono{transform:rotate(180deg)}
+.de-cabeza .tirador{opacity:1}
+.boton{display:inline-block;margin-top:1.5rem;padding:.7rem 1.5rem .6rem;border:4px solid var(--tinta);background:var(--canario);color:var(--tinta);font:400 1.5rem/1.1 var(--titulo);letter-spacing:.03em;cursor:pointer;clip-path:polygon(0 6%,3% 0,98% 3%,100% 92%,96% 100%,2% 96%)}
+.boton:hover{background:#ffcb52}
+.boton:focus-visible{clip-path:none}
+
+/* Inquilinos */
+.inquilinos{background:var(--canario);color:var(--tinta);border-block:8px solid var(--tinta);padding:4rem 0 4.5rem}
+.inquilinos .entrada{max-width:40rem;margin-top:.9rem}
+.tira{list-style:none;padding:0;margin-top:2.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.tira li{display:flex;flex-direction:column;background:var(--tinta);color:var(--hueso);border:6px solid var(--tinta)}
+.tira .foto{background:#3b4460;overflow:hidden}
+.tira .foto img{width:100%;aspect-ratio:1}
+.tira li>div:last-child{padding:.8rem .8rem .7rem}
+.tira p{font-size:1rem;line-height:1.4;margin-top:.25rem}
+
+/* Lugares */
+.lugares{padding:4.5rem 0 5rem}
+.lugares .fila{display:grid;gap:2.5rem 1.5rem;margin-top:2rem}
+.lugares figure img{border:6px solid var(--tinta);width:100%}
+.lugares figcaption p,.tira p{text-wrap:pretty}
+.lugares figcaption p{margin-top:.35rem}
+.lugares figcaption{margin-top:.9rem;max-width:34rem}
+
+/* Gratis y completo */
+.precio{background:var(--papel);color:var(--tinta);border-top:8px solid var(--tinta);padding:4rem 0 4.5rem}
+.precio .fila{display:grid;gap:2.5rem 4rem;margin-top:2rem}
+.precio ul{padding-left:1.2rem;margin-top:.75rem}
+.precio li{margin-top:.35rem}
+.precio .cuesta{margin-top:1.1rem;max-width:32rem}
+.precio .completo h3{color:var(--sangre)}
+
+/* Pie */
+.pie{background:var(--tinta);padding:3rem 0 3.5rem}
+.pie .ancho{display:grid;gap:1.5rem 3rem;align-items:center}
+.pie img{width:15rem}
+.pie nav{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem}
+
+/* Hoja de texto: privacidad */
+.hoja{background:var(--papel);color:var(--tinta)}
+.hoja header{background:var(--noche);color:var(--hueso);padding:1.25rem 0}
+.hoja header img{width:15rem}
+.hoja main{padding:3rem 0 4.5rem}
+.hoja .ancho{width:min(46rem,100% - 2.5rem)}
+.hoja h1{font-size:clamp(2.3rem,1.6rem + 3vw,3.6rem)}
+.hoja h2{font-size:1.75rem;margin-top:2.6rem}
+.hoja main p,.hoja main ul,.hoja dl{margin-top:.8rem}
+.hoja main ul{padding-left:1.2rem}
+.hoja li{margin-top:.35rem}
+.hoja .corto{font-size:1.3rem;line-height:1.45;margin-top:1.4rem}
+.hoja dt{color:var(--sangre);font-size:1.25rem;margin-top:1.4rem}
+.hoja dd{margin:.15rem 0 0}
+.hoja .pie{color:var(--hueso)}
+
+@media (min-width:48rem){
+  .presenta{grid-template-columns:3fr 2fr}
+  .voltea{grid-template-columns:3fr 2fr}
+  .tira{grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+  .lugares .fila,.precio .fila{grid-template-columns:1fr 1fr}
+  .pie .ancho{grid-template-columns:auto 1fr}
+  .pie nav{justify-content:flex-end}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .telefono,.pantalla img{transition:none}
+}
