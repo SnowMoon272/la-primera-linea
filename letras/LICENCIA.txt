@@ -1,0 +1,4 @@
+Bangers: Copyright 2010 The Bangers Project Authors (github.com/googlefonts/bangers)
+Comic Neue: Copyright 2014 The Comic Neue Project Authors (github.com/crozynski/comicneue)
+Gochi Hand: Copyright 2011 Juan Pablo del Peral (juandelperal@htfonts.com), Reserved Font Names "Gochi" and "Gochi Hand"
+Las tres con licencia SIL Open Font License 1.1 (scripts.sil.org/OFL).
